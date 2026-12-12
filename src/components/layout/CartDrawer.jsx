@@ -4,6 +4,8 @@ import { useCart } from '../../context/CartContext';
 import { DELIVERY_ZONES } from '../../data/mockData';
 import { FALLBACK_SNACK_IMAGE } from '../../utils/fallbackImage';
 
+const WHATSAPP_NUMBER = '243865026955';
+
 export default function CartDrawer() {
   const {
     items,
@@ -36,7 +38,8 @@ export default function CartDrawer() {
       .join('\n');
 
     const message = encodeURIComponent(
-      `*NOUVELLE COMMANDE SNACK EXPRESS*\n\n` +
+      `*NOUVELLE COMMANDE SNACK EXPRESS*\n` +
+      `_Un produit de Higherjess Business_\n\n` +
       `👤 *Client :* ${customerName}\n` +
       `📞 *Tél :* ${customerPhone}\n` +
       `📍 *Commune :* ${selectedZone.name}\n` +
@@ -48,7 +51,7 @@ export default function CartDrawer() {
       `*TOTAL : ${formatCDF(total)}*`
     );
 
-    window.open(`https://wa.me/243810000000?text=${message}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
     clearCart();
     setIsCartOpen(false);
   };
@@ -60,7 +63,10 @@ export default function CartDrawer() {
         <div className="flex items-center justify-between border-b border-slate-800 p-4">
           <div className="flex items-center gap-2">
             <ShoppingBag className="h-5 w-5 text-orange-400" />
-            <h2 className="text-lg font-bold text-white">Votre Panier</h2>
+            <div>
+              <h2 className="text-lg font-bold text-white leading-tight">Votre Panier</h2>
+              <p className="text-[11px] text-slate-400">Snack Express • Higherjess Business</p>
+            </div>
           </div>
           <button
             onClick={() => setIsCartOpen(false)}
@@ -154,7 +160,7 @@ export default function CartDrawer() {
                 <input
                   type="tel"
                   required
-                  placeholder="Téléphone / WhatsApp (ex: 081...)"
+                  placeholder="Téléphone / WhatsApp (ex: 086...)"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   className="w-full rounded-lg border border-slate-700 bg-[#1e293b] px-3 py-2 text-sm text-white placeholder-slate-400"
@@ -208,6 +214,10 @@ export default function CartDrawer() {
               <Send className="h-4 w-4" />
               Commander via WhatsApp
             </button>
+
+            <p className="text-center text-xs text-slate-400">
+              Service client : <span className="text-orange-400 font-medium">0865026955</span> • Un produit de <span className="text-slate-200 font-medium">Higherjess Business</span>
+            </p>
           </div>
         )}
       </div>
